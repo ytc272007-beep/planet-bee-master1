@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
-using PlanetBee.Network;
+using UnityEngine.Networking;
 
 namespace PlanetBee.Network
 {
@@ -53,7 +55,8 @@ namespace PlanetBee.Network
 
         // Multiplayer: Async Raids
 
-        public async UnityEngine.AsyncOperation StartRaidAsync(string targetId, Dictionary<string, int> troops)
+        // troops example: { "worker": 10, "stinger": 5 }  (JsonUtility cannot serialize Dictionary, so JSON is built by hand)
+        public async Task<RaidOperation> StartRaidAsync(string targetId, Dictionary<string, int> troops)
         {
             if (!IsAuthenticated)
             {
@@ -61,51 +64,67 @@ namespace PlanetBee.Network
                 return null;
             }
 
-            var request = new UnityWebRequest($"{_baseUrl}/raid/start", "POST");
-            var json = JsonUtility.ToJson(new { attackerId = "", targetId = targetId, troops });
-            var bodyRaw = System.Text.Encoding.UTF8.GetBytes(json);
-            request.uploadHandler = new UploadHandlerRaw(bodyRaw);
-            request.downloadHandler = new DownloadHandlerBuffer();
-            request.SetRequestHeader("Content-Type", "application/json");
-            request.SetRequestHeader("Authorization", $"Bearer {_jwtToken}");
-
-            await request.SendWebRequest();
-
-            if (request.result != UnityWebRequest.Result.Success)
+            var sb = new StringBuilder();
+            sb.Append("{\"targetId\":\"").Append(targetId).Append("\",\"troops\":{");
+            bool first = true;
+            foreach (var kv in troops)
             {
-                Debug.LogError($"StartRaid failed: {request.error}");
-                yield break;
+                if (!first) sb.Append(',');
+                sb.Append('"').Append(kv.Key).Append("\":").Append(kv.Value);
+                first = false;
             }
+            sb.Append("}}");
 
-            var response = JsonUtility.FromJson<RaidStartResponse>(request.downloadHandler.text);
-            yield return response.operation;
+            using (var request = new UnityWebRequest($"{_baseUrl}/raid/start", "POST"))
+            {
+                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(sb.ToString()));
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.SetRequestHeader("Content-Type", "application/json");
+                request.SetRequestHeader("Authorization", $"Bearer {_jwtToken}");
+
+                await request.SendWebRequest();
+
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogError($"StartRaid failed: {request.error}");
+                    return null;
+                }
+
+                // Backend replies { raidId, status }
+                return JsonUtility.FromJson<RaidOperation>(request.downloadHandler.text);
+            }
         }
 
-        public async UnityEngine.AsyncOperation GetRaidHistoryAsync(Action<List<RaidHistoryEntry>> callback)
+        public async Task GetRaidHistoryAsync(Action<List<RaidHistoryEntry>> callback)
         {
             if (!IsAuthenticated)
             {
                 Debug.LogError("Not authenticated.");
-                yield break;
+                return;
             }
 
-            var request = new UnityWebRequest($"{_baseUrl}/raid/history", "GET");
-            request.SetRequestHeader("Authorization", $"Bearer {_jwtToken}");
-            request.downloadHandler = new DownloadHandlerBuffer();
-
-            await request.SendWebRequest();
-
-            if (request.result != UnityWebRequest.Result.Success)
+            using (var request = UnityWebRequest.Get($"{_baseUrl}/raid/history"))
             {
-                Debug.LogError($"GetRaidHistory failed: {request.error}");
-                yield break;
-            }
+                request.SetRequestHeader("Authorization", $"Bearer {_jwtToken}");
+                request.downloadHandler = new DownloadHandlerBuffer();
 
-            var response = JsonUtility.FromJson<RaidHistoryResponse>(request.downloadHandler.text);
-            callback?.Invoke(response.history);
+                await request.SendWebRequest();
+
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Debug.LogError($"GetRaidHistory failed: {request.error}");
+                    return;
+                }
+
+                var response = JsonUtility.FromJson<RaidHistoryResponse>(request.downloadHandler.text);
+                callback?.Invoke(response.history);
+            }
         }
 
-        // WebSocket subscription for real-time raid updates
+        // WebSocket subscription for real-time raid updates.
+        // Requires a Socket.IO client for Unity (provides SocketIOComponent / SocketIOEvent).
+        // Install one, then add SOCKETIO to Project Settings > Player > Scripting Define Symbols.
+#if SOCKETIO
         private SocketIOComponent _socket;
 
         public void SubscribeToRaidUpdates(Action<RaidUpdate> onRaidUpdate, Action<RaidResult> onRaidResult = null)
@@ -163,10 +182,19 @@ namespace PlanetBee.Network
 
         public void UnsubscribeFromRaidUpdates()
         {
-            _socket?.Disconnect();
+            if (_socket == null) return;
+            _socket.Disconnect();
             Destroy(_socket.gameObject);
             _socket = null;
         }
+#else
+        public void SubscribeToRaidUpdates(Action<RaidUpdate> onRaidUpdate, Action<RaidResult> onRaidResult = null)
+        {
+            Debug.LogWarning("Raid live updates disabled: no Socket.IO client installed (define SOCKETIO to enable).");
+        }
+
+        public void UnsubscribeFromRaidUpdates() { }
+#endif
     }
 
     [Serializable]
