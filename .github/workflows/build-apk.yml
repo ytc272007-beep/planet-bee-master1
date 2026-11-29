@@ -59,8 +59,5 @@ jobs:
         if: always()
         run: |
           df -h
-          rm -rf Build
-          rm -rf Library
-          rm -rf Temp
-          rm -rf Logs
+          sudo rm -rf Build Library Temp Logs
           df -h
