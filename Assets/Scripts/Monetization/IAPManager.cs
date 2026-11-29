@@ -162,7 +162,7 @@ namespace PlanetBee.Monetization
 
                 var receipt = product.receipt;
                 var productId = product.definition.id;
-                var price = product.metadata.localizedPrice;
+                var price = (float)product.metadata.localizedPrice;
                 var currency = product.metadata.isoCurrencyCode;
 
                 // Map Unity product ID to backend product type
