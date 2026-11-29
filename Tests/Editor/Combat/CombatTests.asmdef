@@ -1,0 +1,19 @@
+{
+    "name": "PlanetBee.Tests.ECS.Combat",
+    "rootNamespace": "PlanetBee.Tests.ECS.Combat",
+    "references": [
+        "PlanetBee.ECS.Combat",
+        "Unity.Entities",
+        "Unity.Mathematics",
+        "Unity.Collections",
+        "nunit.framework",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": []
+}
