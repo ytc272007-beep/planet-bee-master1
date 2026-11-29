@@ -152,6 +152,9 @@ namespace PlanetBee.ECS.WorldMap
         public float ExploreTimer;
         public float ExploreInterval;
         public byte ExplorationPriority;
+        public int ExplorationSkill;
+        public int EventsTriggered;
+        public float LuckModifier;
     }
 
     /// <summary>
