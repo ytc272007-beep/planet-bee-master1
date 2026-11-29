@@ -70,7 +70,7 @@ namespace PlanetBee.ECS.Combat
         public bool AbilityUsedThisCombat;
     }
 
-    public struct CombatSquad : IComponentData, IBufferElementData
+    public struct CombatSquad : IComponentData
     {
         public Entity SquadEntity;
         public UnitType UnitType;
