@@ -102,13 +102,13 @@ namespace PlanetBee.Network
             }
 
             var response = JsonUtility.FromJson<RaidHistoryResponse>(request.downloadHandler.text);
-            callback?.(response.history);
+            callback?.Invoke(response.history);
         }
 
         // WebSocket subscription for real-time raid updates
         private SocketIOComponent _socket;
 
-        public void SubscribeToRaidUpdates(Action<RaidUpdate> onRaidUpdate)
+        public void SubscribeToRaidUpdates(Action<RaidUpdate> onRaidUpdate, Action<RaidResult> onRaidResult = null)
         {
             if (_socket != null)
             {
@@ -125,7 +125,7 @@ namespace PlanetBee.Network
                 try
                 {
                     var data = JsonUtility.FromJson<RaidUpdateJson>(e.data.ToString());
-                    onRaidUpdate?.(new RaidUpdate
+                    onRaidUpdate?.Invoke(new RaidUpdate
                     {
                         RaidId = data.raidId,
                         Type = data.type,
@@ -143,7 +143,7 @@ namespace PlanetBee.Network
                 try
                 {
                     var data = JsonUtility.FromJson<RaidResultJson>(e.data.ToString());
-                    onRaidUpdate?.(new RaidResult
+                    onRaidResult?.Invoke(new RaidResult
                     {
                         RaidId = data.raidId,
                         Outcome = data.outcome,
