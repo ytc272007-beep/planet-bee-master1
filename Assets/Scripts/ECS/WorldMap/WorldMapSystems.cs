@@ -45,9 +45,9 @@ namespace PlanetBee.ECS.WorldMap
         public float StatModifier;
         public bool IsResolved;
         public int CooldownTurns;
-        public string PermanentEffect;
+        public FixedString64Bytes PermanentEffect;
         public int BuffDurationHours;
-        public string BuffStat;
+        public FixedString64Bytes BuffStat;
         public float BuffMultiplier;
     }
 
@@ -65,7 +65,7 @@ namespace PlanetBee.ECS.WorldMap
         public static void RevealAround(World world, Entity hiveChunk, int radius)
         {
             // Implementation detail: for test purpose, just reveal everything
-            var query = SystemAPI.QueryBuilder().WithAll<WorldChunk, FogOfWar>().Build();
+            var query = world.EntityManager.CreateEntityQuery(typeof(WorldChunk), typeof(FogOfWar));
             var entities = query.ToEntityArray(Allocator.TempJob);
             for (int i = 0; i < entities.Length; i++)
             {
@@ -108,13 +108,13 @@ namespace PlanetBee.ECS.WorldMap
         public static void RunExplorationStep(World world, HexGrid grid, float visionRange)
         {
             // Simple exploration logic
-            var query = SystemAPI.QueryBuilder().WithAll<ForagerUnit>().Build();
+            var query = world.EntityManager.CreateEntityQuery(typeof(ForagerUnit));
             var foragers = query.ToComponentDataArray<ForagerUnit>(Allocator.TempJob);
 
             for (int i = 0; i < foragers.Length; i++)
             {
                 // Just reveal chunk at forager position
-                var chunkQuery = SystemAPI.QueryBuilder().WithAll<WorldChunk, FogOfWar>().Build();
+                var chunkQuery = world.EntityManager.CreateEntityQuery(typeof(WorldChunk), typeof(FogOfWar));
                 var chunkData = chunkQuery.ToComponentDataArray<WorldChunk>(Allocator.TempJob);
                 var chunkEntities = chunkQuery.ToEntityArray(Allocator.TempJob);
                 var fogs = chunkQuery.ToComponentDataArray<FogOfWar>(Allocator.TempJob);
@@ -138,7 +138,7 @@ namespace PlanetBee.ECS.WorldMap
         // New: Generate random exploration event based on biome, distance from hive, and forager skill
         public static ExplorationEvent GenerateExplorationEvent(HexCoord coord, BiomeType biome, int distanceFromHive, int foragerSkill, float luckModifier)
         {
-            var random = new Unity.Mathematics.Random((uint)(coord.Q * 73856093 ^ coord.R * 19349663 ^ (uint)DateTime.Now.Ticks));
+            var random = new Unity.Mathematics.Random((uint)(coord.Q * 73856093 ^ coord.R * 19349663 ^ (uint)System.DateTime.Now.Ticks) | 1u);
 
             // Base event chance increases with distance from hive and forager skill
             float baseChance = 0.15f + (distanceFromHive * 0.02f) + (foragerSkill * 0.03f);
@@ -384,13 +384,11 @@ namespace PlanetBee.ECS.WorldMap
         }
     }
 
-    [BurstCompile]
     public partial struct ExplorationSystem : ISystem
     {
         private EntityQuery _foragerQuery;
         private EntityQuery _chunkQuery;
         private EntityQuery _eventQuery;
-        private HexGrid _hexGrid;
 
         public void OnCreate(ref SystemState state)
         {
@@ -398,7 +396,6 @@ namespace PlanetBee.ECS.WorldMap
             _chunkQuery = SystemAPI.QueryBuilder().WithAll<WorldChunk, FogOfWar>().Build();
             _eventQuery = SystemAPI.QueryBuilder().WithAll<ExplorationEvent>().Build();
             state.RequireForUpdate(_foragerQuery);
-            _hexGrid = new HexGrid();
         }
 
         public void OnUpdate(ref SystemState state)
@@ -411,6 +408,8 @@ namespace PlanetBee.ECS.WorldMap
             var fogData = _chunkQuery.ToComponentDataArray<FogOfWar>(Allocator.TempJob);
 
             var dt = SystemAPI.Time.DeltaTime;
+            var hexGrid = new HexGrid();
+            var random = Unity.Mathematics.Random.CreateFromIndex((uint)(SystemAPI.Time.ElapsedTime * 1000.0) + 1u);
 
             for (int i = 0; i < foragers.Length; i++)
             {
@@ -445,7 +444,7 @@ namespace PlanetBee.ECS.WorldMap
                 if (fog.IsVisible && random.NextFloat() < 0.1f * forager.LuckModifier)
                 {
                     var hiveCoord = HexCoord.Zero; // Assume hive at origin
-                    int distance = _hexGrid.Distance(hiveCoord, forager.CurrentChunk);
+                    int distance = hexGrid.Distance(hiveCoord, forager.CurrentChunk);
 
                     var newEvent = WorldMapSystems.GenerateExplorationEvent(
                         forager.CurrentChunk,
@@ -530,15 +529,15 @@ namespace PlanetBee.ECS.WorldMap
             colonyEntities.Dispose();
 
             // Apply permanent effects
-            if (!string.IsNullOrEmpty(evt.PermanentEffect))
+            if (evt.PermanentEffect.Length > 0)
             {
-                ApplyPermanentEffect(ref state, evt.PermanentEffect);
+                ApplyPermanentEffect(ref state, evt.PermanentEffect.ToString());
             }
 
             // Apply temporary buffs
-            if (!string.IsNullOrEmpty(evt.BuffStat) && evt.BuffDurationHours > 0)
+            if (evt.BuffStat.Length > 0 && evt.BuffDurationHours > 0)
             {
-                ApplyTemporaryBuff(ref state, evt.BuffStat, evt.BuffMultiplier, evt.BuffDurationHours);
+                ApplyTemporaryBuff(ref state, evt.BuffStat.ToString(), evt.BuffMultiplier, evt.BuffDurationHours);
             }
 
             // Log the effect
@@ -588,11 +587,5 @@ namespace PlanetBee.ECS.WorldMap
             // For now, we log the buff that would be applied
             Debug.Log($"[ExplorationSystem] Temporary buff applied: {stat} x{multiplier} for {durationHours} hours");
         }
-    }
-
-    // Helper for DateTime in Burst-compatible way
-    public static class DateTime
-    {
-        public static long Now => System.DateTime.Now.Ticks;
     }
 }
