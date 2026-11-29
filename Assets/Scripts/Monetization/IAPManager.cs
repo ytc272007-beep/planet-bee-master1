@@ -247,7 +247,7 @@ namespace PlanetBee.Monetization
             if (!_isInitialized)
             {
                 Debug.LogError("[IAPManager] Not initialized");
-                callback?.(new IAPPurchaseResult { success = false, error = "IAP not initialized" });
+                callback?.Invoke(new IAPPurchaseResult { success = false, error = "IAP not initialized" });
                 return;
             }
 
@@ -255,14 +255,14 @@ namespace PlanetBee.Monetization
             if (product == null)
             {
                 Debug.LogError($"[IAPManager] Product not found: {productId}");
-                callback?.(new IAPPurchaseResult { success = false, error = "Product not found" });
+                callback?.Invoke(new IAPPurchaseResult { success = false, error = "Product not found" });
                 return;
             }
 
             if (!product.availableToPurchase)
             {
                 Debug.LogError($"[IAPManager] Product not available: {productId}");
-                callback?.(new IAPPurchaseResult { success = false, error = "Product not available" });
+                callback?.Invoke(new IAPPurchaseResult { success = false, error = "Product not available" });
                 return;
             }
 
