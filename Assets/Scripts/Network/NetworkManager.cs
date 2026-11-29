@@ -48,6 +48,13 @@ namespace PlanetBee.Network
         public ColonyData colony;
     }
 
+    [Serializable]
+    public class CredentialsJson
+    {
+        public string username;
+        public string password;
+    }
+
     public class NetworkManager : MonoBehaviour
     {
         private static NetworkManager _instance;
@@ -86,7 +93,7 @@ namespace PlanetBee.Network
         public async Task<AuthResponse> LoginAsync(string username, string password)
         {
             var request = new UnityWebRequest($"{_baseUrl}/auth/login", "POST");
-            var json = JsonUtility.ToJson(new { username, password });
+            var json = JsonUtility.ToJson(new CredentialsJson { username = username, password = password });
             var bodyRaw = System.Text.Encoding.UTF8.GetBytes(json);
             request.uploadHandler = new UploadHandlerRaw(bodyRaw);
             request.downloadHandler = new DownloadHandlerBuffer();
@@ -107,7 +114,7 @@ namespace PlanetBee.Network
         public async Task<AuthResponse> RegisterAsync(string username, string password)
         {
             var request = new UnityWebRequest($"{_baseUrl}/auth/register", "POST");
-            var json = JsonUtility.ToJson(new { username, password });
+            var json = JsonUtility.ToJson(new CredentialsJson { username = username, password = password });
             var bodyRaw = System.Text.Encoding.UTF8.GetBytes(json);
             request.uploadHandler = new UploadHandlerRaw(bodyRaw);
             request.downloadHandler = new DownloadHandlerBuffer();
@@ -150,6 +157,51 @@ namespace PlanetBee.Network
             return JsonUtility.FromJson<ColonyStateResponse>(request.downloadHandler.text);
         }
 
+        // Paths may be given as "/api/iap/products" or "/iap/products"; _baseUrl already ends in /api.
+        private string BuildUrl(string path)
+        {
+            if (path.StartsWith("/api/")) path = path.Substring(4);
+            if (!path.StartsWith("/")) path = "/" + path;
+            return _baseUrl + path;
+        }
+
+        public async Task<T> GetAsync<T>(string path)
+        {
+            using (var request = UnityWebRequest.Get(BuildUrl(path)))
+            {
+                if (IsAuthenticated) request.SetRequestHeader("Authorization", $"Bearer {_jwtToken}");
+                request.downloadHandler = new DownloadHandlerBuffer();
+                await request.SendWebRequest();
+
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    if (request.responseCode == 401) _jwtToken = null;
+                    throw new Exception($"GET {path} failed: {request.error}");
+                }
+                return JsonUtility.FromJson<T>(request.downloadHandler.text);
+            }
+        }
+
+        public async Task<T> PostAsync<T>(string path, object body)
+        {
+            using (var request = new UnityWebRequest(BuildUrl(path), "POST"))
+            {
+                var bodyRaw = System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(body));
+                request.uploadHandler = new UploadHandlerRaw(bodyRaw);
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.SetRequestHeader("Content-Type", "application/json");
+                if (IsAuthenticated) request.SetRequestHeader("Authorization", $"Bearer {_jwtToken}");
+                await request.SendWebRequest();
+
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    if (request.responseCode == 401) _jwtToken = null;
+                    throw new Exception($"POST {path} failed: {request.error}");
+                }
+                return JsonUtility.FromJson<T>(request.downloadHandler.text);
+            }
+        }
+
         private void SetTokenInternal(string token)
         {
             _jwtToken = token;
@@ -167,4 +219,4 @@ namespace PlanetBee.Network
             _jwtToken = null;
         }
     }
-}
+}}
