@@ -3,6 +3,9 @@ using System;
 using System.IO;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -14,6 +17,11 @@ namespace PlanetBee.EditorTools
         const string ScenePath = "Assets/Scenes/Bootstrap.unity";
 
         static CIBuildSetup()
+        {
+            RunAll();
+        }
+
+        public static void RunAll()
         {
             try
             {
@@ -47,21 +55,40 @@ namespace PlanetBee.EditorTools
 
         static void EnsureAddressables()
         {
-            var settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
+            if (AddressableAssetSettingsDefaultObject.SettingsExists)
+                return;
+
+            Directory.CreateDirectory(AddressableAssetSettingsDefaultObject.kDefaultConfigFolder);
+            var settings = AddressableAssetSettings.Create(
+                AddressableAssetSettingsDefaultObject.kDefaultConfigFolder,
+                AddressableAssetSettingsDefaultObject.kDefaultConfigAssetName,
+                true, true);
+
             if (settings == null)
+            {
                 Debug.LogError("[CIBuildSetup] Could not create Addressable Asset Settings.");
+                return;
+            }
+
+            AddressableAssetSettingsDefaultObject.Settings = settings;
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CIBuildSetup] Created Addressable Asset Settings.");
         }
 
         static void EnsureAndroidSettings()
         {
             PlayerSettings.companyName = "PlanetBee";
             PlayerSettings.productName = "PlanetBee";
-            PlayerSettings.SetApplicationIdentifier(
-                UnityEditor.Build.NamedBuildTarget.Android, "com.planetbee.game");
-            PlayerSettings.SetScriptingBackend(
-                UnityEditor.Build.NamedBuildTarget.Android,
-                UnityEditor.ScriptingImplementation.IL2CPP);
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.planetbee.game");
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        }
+
+        // Runs again right before the build, before Addressables' own build step.
+        class PreBuild : IPreprocessBuildWithReport
+        {
+            public int callbackOrder => -1000;
+            public void OnPreprocessBuild(BuildReport report) => RunAll();
         }
     }
 }
