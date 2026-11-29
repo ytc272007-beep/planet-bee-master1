@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using Unity.Entities;
 using Unity.Collections;
 using Unity.Mathematics;
 using Unity.Burst;
 using PlanetBee.ECS.WorldMap;
 using PlanetBee.ECS.Hive;
+using PlanetBee.ECS.Combat;
 using UnityEngine;
 
 namespace PlanetBee.ECS.WorldMap
@@ -47,14 +49,6 @@ namespace PlanetBee.ECS.WorldMap
         public int BuffDurationHours;
         public string BuffStat;
         public float BuffMultiplier;
-    }
-
-    public struct ForagerUnit : IComponentData
-    {
-        public HexCoord CurrentChunk;
-        public int ExplorationSkill;
-        public int EventsTriggered;
-        public float LuckModifier;
     }
 
     public static class WorldMapSystems
