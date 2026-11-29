@@ -92,7 +92,20 @@ app.post('/api/raid/start', authMiddleware, (req: Request, res: Response) => {
     return res.status(400).json({ error: 'targetId and troops are required' });
   }
 
-  const raid = startRaid(attackerId, targetId, troops, {});
+  // Fetch defender's troops (or use defaults if none exist)
+  const defender = getUserById(targetId);
+  if (!defender) {
+    return res.status(404).json({ error: 'Defender not found' });
+  }
+
+  const defenderTroops = defender.troops ?? {
+    worker: 5,
+    stinger: 2,
+    guard: 1,
+    queenGuard: 0
+  };
+
+  const raid = startRaid(attackerId, targetId, troops, defenderTroops);
   if (!raid) {
     return res.status(400).json({ error: 'Already raiding this target' });
   }
