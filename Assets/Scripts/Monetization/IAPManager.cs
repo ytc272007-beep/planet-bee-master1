@@ -42,8 +42,8 @@ namespace PlanetBee.Monetization
 
         public bool IsInitialized => _isInitialized;
 
-        public event Action<string> OnPurchaseSucceeded;
-        public event Action<string, string> OnPurchaseFailed;
+        public event Action<string> PurchaseSucceededEvent;
+        public event Action<string, string> PurchaseFailedEvent;
 
         private void Awake()
         {
@@ -72,7 +72,7 @@ namespace PlanetBee.Monetization
             builder.AddProduct(_resourcePackMediumProductId, ProductType.Consumable);
             builder.AddProduct(_resourcePackLargeProductId, ProductType.Consumable);
 
-            await UnityPurchasing.Initialize(this, builder);
+            UnityPurchasing.Initialize(this, builder);
 
             // Wait for initialization
             var timeout = DateTime.Now.AddSeconds(30);
@@ -136,14 +136,14 @@ namespace PlanetBee.Monetization
         public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
         {
             Debug.LogError($"[IAPManager] Purchase failed: {product.definition.id} - {failureReason}");
-            OnPurchaseFailed?.Invoke(product.definition.id, failureReason.ToString());
+            PurchaseFailedEvent?.Invoke(product.definition.id, failureReason.ToString());
             _pendingPurchaseId = null;
         }
 
         public void OnPurchaseFailed(Product product, PurchaseFailureDescription failureDescription)
         {
             Debug.LogError($"[IAPManager] Purchase failed: {product.definition.id} - {failureDescription.reason} - {failureDescription.message}");
-            OnPurchaseFailed?.Invoke(product.definition.id, $"{failureDescription.reason}: {failureDescription.message}");
+            PurchaseFailedEvent?.Invoke(product.definition.id, $"{failureDescription.reason}: {failureDescription.message}");
             _pendingPurchaseId = null;
         }
 
@@ -182,7 +182,7 @@ namespace PlanetBee.Monetization
                 if (response.valid)
                 {
                     Debug.Log($"[IAPManager] Purchase validated: {productId}");
-                    OnPurchaseSucceeded?.Invoke(productId);
+                    PurchaseSucceededEvent?.Invoke(productId);
 
                     // Apply grants locally
                     ApplyGrantsLocally(response.granted);
@@ -193,14 +193,14 @@ namespace PlanetBee.Monetization
                 else
                 {
                     Debug.LogError($"[IAPManager] Purchase validation failed: {response.error}");
-                    OnPurchaseFailed?.Invoke(productId, response.error);
+                    PurchaseFailedEvent?.Invoke(productId, response.error);
                     _storeController.ConfirmPendingPurchase(product); // Still confirm to avoid stuck purchases
                 }
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[IAPManager] Purchase validation error: {ex.Message}");
-                OnPurchaseFailed?.Invoke(product.definition.id, ex.Message);
+                PurchaseFailedEvent?.Invoke(product.definition.id, ex.Message);
                 // Don't confirm - let it retry
             }
             finally
@@ -285,19 +285,14 @@ namespace PlanetBee.Monetization
         {
             if (!_isInitialized) return;
 
-            // Apple App Store restore
 #if UNITY_IOS
             var appleExtensions = _storeExtensionProvider.GetExtension<IAppleExtensions>();
-            appleExtensions.RestoreTransactions(result =>
+            appleExtensions.RestoreTransactions((success, error) =>
             {
-                Debug.Log($"[IAPManager] Restore transactions: {result}");
+                Debug.Log($"[IAPManager] Restore transactions: {success} {error}");
             });
-#elif UNITY_ANDROID
-            var googleExtensions = _storeExtensionProvider.GetExtension<IGooglePlayStoreExtensions>();
-            googleExtensions.RestoreTransactions(result =>
-            {
-                Debug.Log($"[IAPManager] Restore transactions: {result}");
-            });
+#else
+            // Google Play restores owned purchases automatically when the store initializes.
 #endif
             await Task.Yield();
         }
