@@ -87,7 +87,7 @@ namespace PlanetBee.ECS.Combat
             squadEntities.Dispose();
         }
 
-        private CombatResult ResolveSquadCombat(CombatSquad attacker, CombatSquad defender)
+        public CombatResult ResolveSquadCombat(CombatSquad attacker, CombatSquad defender)
         {
             float attackerEffectiveness = CombatArchetypes.GetTypeEffectiveness(attacker.UnitType, defender.UnitType);
             float defenderEffectiveness = CombatArchetypes.GetTypeEffectiveness(defender.UnitType, attacker.UnitType);
@@ -97,8 +97,8 @@ namespace PlanetBee.ECS.Combat
             var defenderStats = GetUnitStats(defender.UnitType);
 
             // Calculate effective power
-            float attackerPower = attacker.UnitCount * attackerStats.Damage * attackerEffectiveness * (1f - defenderStats.Armor * 0.05f);
-            float defenderPower = defender.UnitCount * defenderStats.Damage * defenderEffectiveness * (1f - attackerStats.Armor * 0.05f);
+            float attackerPower = attacker.UnitCount * attackerStats.BaseDamage * attackerEffectiveness * (1f - defenderStats.BaseArmor * 0.05f);
+            float defenderPower = defender.UnitCount * defenderStats.BaseDamage * defenderEffectiveness * (1f - attackerStats.BaseArmor * 0.05f);
 
             // Apply formation modifiers
             attackerPower *= GetFormationModifier(attacker.Formation, true);
@@ -109,8 +109,8 @@ namespace PlanetBee.ECS.Combat
             defenderPower *= GetAbilityModifier(defender.UnitType, false, defender.UnitCount);
 
             // Calculate casualties
-            int attackerCasualties = math.max(0, (int)(defenderPower / math.max(1f, attackerStats.MaxHp)));
-            int defenderCasualties = math.max(0, (int)(attackerPower / math.max(1f, defenderStats.MaxHp)));
+            int attackerCasualties = math.max(0, (int)(defenderPower / math.max(1f, attackerStats.BaseHp)));
+            int defenderCasualties = math.max(0, (int)(attackerPower / math.max(1f, defenderStats.BaseHp)));
 
             // Cap casualties at unit counts
             attackerCasualties = math.min(attackerCasualties, attacker.UnitCount);
@@ -126,8 +126,8 @@ namespace PlanetBee.ECS.Combat
             else if (defenderCasualties > attackerCasualties)
                 outcome = CombatOutcome.DefenderWins;
 
-            float damageDealt = defenderCasualties * defenderStats.MaxHp;
-            float damageReceived = attackerCasualties * attackerStats.MaxHp;
+            float damageDealt = defenderCasualties * defenderStats.BaseHp;
+            float damageReceived = attackerCasualties * attackerStats.BaseHp;
 
             return new CombatResult
             {
@@ -347,13 +347,12 @@ namespace PlanetBee.ECS.Combat
             int2 current = start;
             path.Add(current);
 
-            while (current != target)
+            while (math.any(current != target))
             {
                 int dx = math.abs(target.x - current.x);
-                int dz = math.abs(target.z - current.z);
+                int dz = math.abs(target.y - current.y);
                 int sx = current.x < target.x ? 1 : -1;
-                int sz = current.z < target.z ? 1 : -1;
-                int err = (dx > dz ? dx : -dz) / 2;
+                int sy = current.y < target.y ? 1 : -1;
 
                 if (dx > dz)
                 {
@@ -361,7 +360,7 @@ namespace PlanetBee.ECS.Combat
                 }
                 else
                 {
-                    current.z += sz;
+                    current.y += sy;
                 }
                 path.Add(current);
             }
