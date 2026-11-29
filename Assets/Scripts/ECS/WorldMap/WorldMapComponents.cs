@@ -13,7 +13,10 @@ namespace PlanetBee.ECS.WorldMap
         Forest = 1,
         Garden = 2,
         Urban = 3,
-        Wasteland = 4
+        Wasteland = 4,
+        Mountains = 5,
+        Swamp = 6,
+        Desert = 7
     }
 
     /// <summary>
