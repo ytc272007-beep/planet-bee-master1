@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using PlanetBee.Network;
-using PlanetBee.Cosmetics;
 
 namespace PlanetBee.Monetization
 {
