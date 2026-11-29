@@ -150,7 +150,6 @@ namespace PlanetBee.ECS.WorldMap
         /// <summary>
         /// Calculate distance between two hex coordinates
         /// </summary>
-        [BurstCompile]
         public int Distance(HexCoord a, HexCoord b)
         {
             int dq = math.abs(a.Q - b.Q);
@@ -311,7 +310,6 @@ namespace PlanetBee.ECS.WorldMap
             public float S;
         }
 
-        [BurstCompile]
         private FractionalHex HexLerp(HexCoord a, HexCoord b, float t)
         {
             return new FractionalHex
@@ -322,7 +320,6 @@ namespace PlanetBee.ECS.WorldMap
             };
         }
 
-        [BurstCompile]
         private HexCoord HexRound(FractionalHex h)
         {
             int q = (int)math.round(h.Q);
