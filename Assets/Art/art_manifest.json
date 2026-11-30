@@ -1,0 +1,2771 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "QueenChamber",
+      "path": "Assets/Art/Buildings/QueenChamber.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        307,
+        294
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.QueenChamber",
+      "source": "sheet1 #0",
+      "note": ""
+    },
+    {
+      "id": "Nursery",
+      "path": "Assets/Art/Buildings/Nursery.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        285,
+        273
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "BuildingType.Nursery",
+      "source": "sheet1 #1",
+      "note": "Honeycomb dome with eggs; could also be WorkerQuarters (#9) - swap if you prefer"
+    },
+    {
+      "id": "HoneyStorage",
+      "path": "Assets/Art/Buildings/HoneyStorage.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        311,
+        270
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.HoneyStorage",
+      "source": "sheet1 #2",
+      "note": ""
+    },
+    {
+      "id": "PollenSilo",
+      "path": "Assets/Art/Buildings/PollenSilo.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        271,
+        289
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.PollenSilo",
+      "source": "sheet1 #3",
+      "note": ""
+    },
+    {
+      "id": "WaxGlandery",
+      "path": "Assets/Art/Buildings/WaxGlandery.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        311,
+        287
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.WaxGlandery",
+      "source": "sheet1 #4",
+      "note": ""
+    },
+    {
+      "id": "RoyalJellySynthesizer",
+      "path": "Assets/Art/Buildings/RoyalJellySynthesizer.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        285,
+        292
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.RoyalJellySynthesizer",
+      "source": "sheet1 #5",
+      "note": ""
+    },
+    {
+      "id": "NectarRefinery",
+      "path": "Assets/Art/Buildings/NectarRefinery.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        304,
+        290
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.NectarRefinery",
+      "source": "sheet1 #6",
+      "note": ""
+    },
+    {
+      "id": "GuardPost",
+      "path": "Assets/Art/Buildings/GuardPost.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        281,
+        294
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.GuardPost",
+      "source": "sheet1 #7",
+      "note": ""
+    },
+    {
+      "id": "StingerBarracks",
+      "path": "Assets/Art/Buildings/StingerBarracks.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        316,
+        294
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.StingerBarracks",
+      "source": "sheet1 #8",
+      "note": ""
+    },
+    {
+      "id": "WorkerQuarters",
+      "path": "Assets/Art/Buildings/WorkerQuarters.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        291,
+        289
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "BuildingType.WorkerQuarters",
+      "source": "sheet1 #9",
+      "note": "Honeycomb mound with arched door; see Nursery note"
+    },
+    {
+      "id": "QueenGuardSanctum",
+      "path": "Assets/Art/Buildings/QueenGuardSanctum.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        313,
+        295
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.QueenGuardSanctum",
+      "source": "sheet1 #10",
+      "note": ""
+    },
+    {
+      "id": "ScoutTower",
+      "path": "Assets/Art/Buildings/ScoutTower.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        251,
+        319
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.ScoutTower",
+      "source": "sheet1 #11",
+      "note": ""
+    },
+    {
+      "id": "PheromoneRelay",
+      "path": "Assets/Art/Buildings/PheromoneRelay.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        288,
+        293
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.PheromoneRelay",
+      "source": "sheet1 #12",
+      "note": ""
+    },
+    {
+      "id": "HiveEntrance",
+      "path": "Assets/Art/Buildings/HiveEntrance.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        307,
+        283
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.HiveEntrance",
+      "source": "sheet1 #13",
+      "note": ""
+    },
+    {
+      "id": "Archive",
+      "path": "Assets/Art/Buildings/Archive.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        311,
+        298
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BuildingType.Archive",
+      "source": "sheet1 #14",
+      "note": ""
+    },
+    {
+      "id": "Hatchery",
+      "path": "Assets/Art/Buildings/Hatchery.png",
+      "category": "Buildings",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        285,
+        302
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "not in BuildingType enum",
+      "source": "sheet1 #15",
+      "note": "Glass egg dome; matches 'Breeding Ground' in your HUD mockup. Add BuildingType.Hatchery or drop it."
+    },
+    {
+      "id": "Meadow",
+      "path": "Assets/Art/Terrain/Meadow.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        141,
+        117
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BiomeType.Meadow",
+      "source": "sheet2 #48",
+      "note": ""
+    },
+    {
+      "id": "Forest",
+      "path": "Assets/Art/Terrain/Forest.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        142,
+        117
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BiomeType.Forest",
+      "source": "sheet2 #50",
+      "note": ""
+    },
+    {
+      "id": "Garden",
+      "path": "Assets/Art/Terrain/Garden.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        146,
+        117
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BiomeType.Garden",
+      "source": "sheet2 #46 top",
+      "note": ""
+    },
+    {
+      "id": "Wasteland",
+      "path": "Assets/Art/Terrain/Wasteland.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        150,
+        111
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BiomeType.Wasteland",
+      "source": "sheet2 #49 bottom",
+      "note": "Lava field"
+    },
+    {
+      "id": "Mountains",
+      "path": "Assets/Art/Terrain/Mountains.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        152,
+        121
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BiomeType.Mountains",
+      "source": "sheet2 #52",
+      "note": ""
+    },
+    {
+      "id": "Desert",
+      "path": "Assets/Art/Terrain/Desert.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        140,
+        110
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "BiomeType.Desert",
+      "source": "sheet2 #54 top",
+      "note": ""
+    },
+    {
+      "id": "Swamp",
+      "path": "Assets/Art/Terrain/Swamp.png",
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        143,
+        129
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "BiomeType.Swamp",
+      "source": "sheet3 labelled tile (upscaled 1.5x)",
+      "note": "Only exists in sheet 3 at lower resolution; upscaled. Regenerate for final."
+    },
+    {
+      "id": "Urban",
+      "path": null,
+      "category": "Terrain",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": null,
+      "status": "missing",
+      "confidence": "missing",
+      "assignedTo": "BiomeType.Urban",
+      "source": "-",
+      "note": "No urban/human tile in any sheet. Catalog falls back to Rocky."
+    },
+    {
+      "id": "Rocky",
+      "path": "Assets/Art/Terrain/Variants/Rocky.png",
+      "category": "Terrain/Variants",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        150,
+        119
+      ],
+      "status": "variant",
+      "confidence": "n/a",
+      "assignedTo": "terrain variant (not a BiomeType)",
+      "source": "sheet2 #49 top",
+      "note": ""
+    },
+    {
+      "id": "RockyAlt",
+      "path": "Assets/Art/Terrain/Variants/RockyAlt.png",
+      "category": "Terrain/Variants",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        143,
+        122
+      ],
+      "status": "variant",
+      "confidence": "n/a",
+      "assignedTo": "terrain variant (not a BiomeType)",
+      "source": "sheet2 #51",
+      "note": ""
+    },
+    {
+      "id": "Water",
+      "path": "Assets/Art/Terrain/Variants/Water.png",
+      "category": "Terrain/Variants",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        143,
+        119
+      ],
+      "status": "variant",
+      "confidence": "n/a",
+      "assignedTo": "terrain variant (not a BiomeType)",
+      "source": "sheet2 #53",
+      "note": ""
+    },
+    {
+      "id": "Waterfall",
+      "path": "Assets/Art/Terrain/Variants/Waterfall.png",
+      "category": "Terrain/Variants",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        136,
+        108
+      ],
+      "status": "variant",
+      "confidence": "n/a",
+      "assignedTo": "terrain variant (not a BiomeType)",
+      "source": "sheet2 #47",
+      "note": ""
+    },
+    {
+      "id": "FlowersAlt",
+      "path": "Assets/Art/Terrain/Variants/FlowersAlt.png",
+      "category": "Terrain/Variants",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        146,
+        112
+      ],
+      "status": "variant",
+      "confidence": "n/a",
+      "assignedTo": "terrain variant (not a BiomeType)",
+      "source": "sheet2 #46 bottom",
+      "note": ""
+    },
+    {
+      "id": "SnowForest",
+      "path": "Assets/Art/Terrain/Variants/SnowForest.png",
+      "category": "Terrain/Variants",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        151,
+        125
+      ],
+      "status": "variant",
+      "confidence": "n/a",
+      "assignedTo": "terrain variant (not a BiomeType)",
+      "source": "sheet2 #54 bottom",
+      "note": ""
+    },
+    {
+      "id": "Nectar",
+      "path": "Assets/Art/Icons/Resources/Nectar.png",
+      "category": "Icons/Resources",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        38,
+        41
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "ResourceComponent.Nectar",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Pollen",
+      "path": "Assets/Art/Icons/Resources/Pollen.png",
+      "category": "Icons/Resources",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        49,
+        41
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "ResourceComponent.Pollen",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Honey",
+      "path": "Assets/Art/Icons/Resources/Honey.png",
+      "category": "Icons/Resources",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        43,
+        57
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "ResourceComponent.Honey",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Wax",
+      "path": "Assets/Art/Icons/Resources/Wax.png",
+      "category": "Icons/Resources",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        39,
+        37
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "ResourceComponent.Wax",
+      "source": "sheet3",
+      "note": "Gold honeycomb cell from HUD top bar. The orange comb (CombOrange) is the alternative."
+    },
+    {
+      "id": "RoyalJelly",
+      "path": "Assets/Art/Icons/Resources/RoyalJelly.png",
+      "category": "Icons/Resources",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        44,
+        46
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "ResourceComponent.RoyalJelly",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Wood",
+      "path": "Assets/Art/Icons/Resources/Extra/Wood.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        46,
+        44
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": "Sheet label says 'Stone'; icon is a log"
+    },
+    {
+      "id": "Stone",
+      "path": "Assets/Art/Icons/Resources/Extra/Stone.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        49,
+        44
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": "Sheet label says 'Mineral'; icon is grey rock"
+    },
+    {
+      "id": "Mineral",
+      "path": "Assets/Art/Icons/Resources/Extra/Mineral.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        45,
+        48
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": "Sheet label says 'Egg'; icon is a blue crystal"
+    },
+    {
+      "id": "Egg",
+      "path": "Assets/Art/Icons/Resources/Extra/Egg.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        31,
+        40
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": "Sheet label says 'Leaf'; icon is an egg"
+    },
+    {
+      "id": "Leaf",
+      "path": "Assets/Art/Icons/Resources/Extra/Leaf.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        35,
+        57
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "LeafAlt",
+      "path": "Assets/Art/Icons/Resources/Extra/LeafAlt.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        30,
+        45
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "FlowerWhite",
+      "path": "Assets/Art/Icons/Resources/Extra/FlowerWhite.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        47,
+        46
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "FlowerPurple",
+      "path": "Assets/Art/Icons/Resources/Extra/FlowerPurple.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        52,
+        48
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "collectible / future resource",
+      "source": "sheet3",
+      "note": "Sheet label says 'Wood'"
+    },
+    {
+      "id": "CombOrange",
+      "path": "Assets/Art/Icons/Resources/Extra/CombOrange.png",
+      "category": "Icons/Resources/Extra",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        40,
+        37
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "alt Wax icon",
+      "source": "sheet3 HUD bar",
+      "note": ""
+    },
+    {
+      "id": "Rank",
+      "path": "Assets/Art/Icons/UI/Rank.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        51,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "HUD Rank",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Colony",
+      "path": "Assets/Art/Icons/UI/Colony.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        51,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Colony/Hive",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Army",
+      "path": "Assets/Art/Icons/UI/Army.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        50,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Army/Raid",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Alliance",
+      "path": "Assets/Art/Icons/UI/Alliance.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        51,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Alliance",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Settings",
+      "path": "Assets/Art/Icons/UI/Settings.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        51,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Settings",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Mail",
+      "path": "Assets/Art/Icons/UI/Mail.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        50,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Mail",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "League",
+      "path": "Assets/Art/Icons/UI/League.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        49,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "League (league.ts)",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Star",
+      "path": "Assets/Art/Icons/UI/Star.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        50,
+        56
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Favourite/Quest",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Help",
+      "path": "Assets/Art/Icons/UI/Help.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        49,
+        55
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Help",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Alert",
+      "path": "Assets/Art/Icons/UI/Alert.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        48,
+        55
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Alert",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "ExclaimSmall",
+      "path": "Assets/Art/Icons/UI/ExclaimSmall.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        16,
+        45
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Notification mark",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Up",
+      "path": "Assets/Art/Icons/UI/Up.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        47,
+        48
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Upgrade/Increase",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Down",
+      "path": "Assets/Art/Icons/UI/Down.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        46,
+        47
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Decrease",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Confirm",
+      "path": "Assets/Art/Icons/UI/Confirm.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        45,
+        45
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Confirm",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Close",
+      "path": "Assets/Art/Icons/UI/Close.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        44,
+        46
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Close/Cancel",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Plus",
+      "path": "Assets/Art/Icons/UI/Plus.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        44,
+        46
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Add",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "Minus",
+      "path": "Assets/Art/Icons/UI/Minus.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        44,
+        47
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Remove",
+      "source": "sheet3",
+      "note": ""
+    },
+    {
+      "id": "FlagBlue",
+      "path": "Assets/Art/Icons/UI/FlagBlue.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        53,
+        48
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "rarity/league flag (5 colours)",
+      "source": "sheet3",
+      "note": "Pair with a shape/number too - blue/green/red alone fails colour-blind safety"
+    },
+    {
+      "id": "FlagGreen",
+      "path": "Assets/Art/Icons/UI/FlagGreen.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        51,
+        48
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "rarity/league flag (5 colours)",
+      "source": "sheet3",
+      "note": "Pair with a shape/number too - blue/green/red alone fails colour-blind safety"
+    },
+    {
+      "id": "FlagRed",
+      "path": "Assets/Art/Icons/UI/FlagRed.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        51,
+        47
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "rarity/league flag (5 colours)",
+      "source": "sheet3",
+      "note": "Pair with a shape/number too - blue/green/red alone fails colour-blind safety"
+    },
+    {
+      "id": "FlagCrimson",
+      "path": "Assets/Art/Icons/UI/FlagCrimson.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        47,
+        48
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "rarity/league flag (5 colours)",
+      "source": "sheet3",
+      "note": "Pair with a shape/number too - blue/green/red alone fails colour-blind safety"
+    },
+    {
+      "id": "FlagOrange",
+      "path": "Assets/Art/Icons/UI/FlagOrange.png",
+      "category": "Icons/UI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        46,
+        48
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "rarity/league flag (5 colours)",
+      "source": "sheet3",
+      "note": "Pair with a shape/number too - blue/green/red alone fails colour-blind safety"
+    },
+    {
+      "id": "BtnBuild",
+      "path": "Assets/Art/UI/Hud/BtnBuild.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        106,
+        109
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "HUD Build (badge baked)",
+      "source": "sheet2 #10",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnResearch",
+      "path": "Assets/Art/UI/Hud/BtnResearch.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        108,
+        112
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "HUD Research",
+      "source": "sheet2 #15",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnMap",
+      "path": "Assets/Art/UI/Hud/BtnMap.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        109,
+        115
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "HUD Map",
+      "source": "sheet2 #20",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnFlowerBloom",
+      "path": "Assets/Art/UI/Hud/BtnFlowerBloom.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        107,
+        130
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Event: Flower Bloom (badge baked)",
+      "source": "sheet2 #9",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnWaspThreat",
+      "path": "Assets/Art/UI/Hud/BtnWaspThreat.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        103,
+        132
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Event: Wasp Threat (badge baked)",
+      "source": "sheet2 #14",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnDailyNectar",
+      "path": "Assets/Art/UI/Hud/BtnDailyNectar.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        97,
+        122
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Daily reward",
+      "source": "sheet2 #19",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnRoyalSeason",
+      "path": "Assets/Art/UI/Hud/BtnRoyalSeason.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        109,
+        127
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Season/Battle pass (battlepass.ts)",
+      "source": "sheet2 #28",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "NavInventory",
+      "path": "Assets/Art/UI/Hud/NavInventory.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        158,
+        131
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Bottom nav",
+      "source": "sheet2 #88",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "NavForage",
+      "path": "Assets/Art/UI/Hud/NavForage.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        140,
+        130
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Bottom nav",
+      "source": "sheet2 #89",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "NavArmy",
+      "path": "Assets/Art/UI/Hud/NavArmy.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        141,
+        130
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Bottom nav",
+      "source": "sheet2 #90",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "NavAlliance",
+      "path": "Assets/Art/UI/Hud/NavAlliance.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        133,
+        130
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Bottom nav (badge baked)",
+      "source": "sheet2 #91",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "BtnRank",
+      "path": "Assets/Art/UI/Hud/BtnRank.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        105,
+        108
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "HUD Rank",
+      "source": "sheet2 cluster",
+      "note": "Label text is baked into the sprite - not localisable; fine for prototype"
+    },
+    {
+      "id": "ColonyPowerBanner",
+      "path": "Assets/Art/UI/Hud/ColonyPowerBanner.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        338,
+        114
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Colony Power header",
+      "source": "sheet2 #6",
+      "note": "Number baked in ('248,650') - rebuild as 9-slice + TMP text"
+    },
+    {
+      "id": "GemShopBar",
+      "path": "Assets/Art/UI/Hud/GemShopBar.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        286,
+        107
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Premium currency + Shop button (iap.ts)",
+      "source": "sheet2 #8",
+      "note": "One merged widget; numbers (1,250 / badge 36) baked in"
+    },
+    {
+      "id": "NavBag",
+      "path": "Assets/Art/UI/Hud/NavBag.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        124,
+        177
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Bottom nav Bag",
+      "source": "sheet2 cluster",
+      "note": ""
+    },
+    {
+      "id": "NavExplore",
+      "path": "Assets/Art/UI/Hud/NavExplore.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        194,
+        177
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "Bottom nav Explore (main CTA)",
+      "source": "sheet2 cluster",
+      "note": ""
+    },
+    {
+      "id": "LevelBadge",
+      "path": "Assets/Art/UI/Hud/LevelBadge.png",
+      "category": "UI/Hud",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        298,
+        139
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Player avatar + level",
+      "source": "sheet2 cluster",
+      "note": "'LV 12' baked in"
+    },
+    {
+      "id": "PlayerHive",
+      "path": "Assets/Art/World/Hives/PlayerHive.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        299,
+        272
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "World map: own hive",
+      "source": "sheet2 #12",
+      "note": ""
+    },
+    {
+      "id": "AllyHive",
+      "path": "Assets/Art/World/Hives/AllyHive.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        215,
+        163
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "World map: allied hive",
+      "source": "sheet2 #13",
+      "note": "Tier order is my guess from look (moss=weak, crystals=elite)"
+    },
+    {
+      "id": "NpcHiveWeak",
+      "path": "Assets/Art/World/Hives/NpcHiveWeak.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        214,
+        201
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "NPC tier Weak",
+      "source": "sheet2 #16",
+      "note": "Tier order is my guess from look (moss=weak, crystals=elite)"
+    },
+    {
+      "id": "NpcHiveNormal",
+      "path": "Assets/Art/World/Hives/NpcHiveNormal.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        244,
+        207
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "NPC tier Normal",
+      "source": "sheet2 #18",
+      "note": "Tier order is my guess from look (moss=weak, crystals=elite)"
+    },
+    {
+      "id": "NpcHiveStrong",
+      "path": "Assets/Art/World/Hives/NpcHiveStrong.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        258,
+        175
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "NPC tier Strong",
+      "source": "sheet2 #21",
+      "note": "Tier order is my guess from look (moss=weak, crystals=elite)"
+    },
+    {
+      "id": "NpcHiveElite",
+      "path": "Assets/Art/World/Hives/NpcHiveElite.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        245,
+        173
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "NPC tier Elite",
+      "source": "sheet2 #17",
+      "note": "Tier order is my guess from look (moss=weak, crystals=elite)"
+    },
+    {
+      "id": "HiveCluster",
+      "path": "Assets/Art/World/Hives/HiveCluster.png",
+      "category": "World/Hives",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        212,
+        164
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "decor / enemy colony cluster",
+      "source": "sheet2 #11",
+      "note": "Tier order is my guess from look (moss=weak, crystals=elite)"
+    },
+    {
+      "id": "AllianceBannerBlack",
+      "path": "Assets/Art/World/Banners/AllianceBannerBlack.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        62,
+        117
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Alliance banner",
+      "source": "sheet2 #22",
+      "note": ""
+    },
+    {
+      "id": "AllianceBannerRed",
+      "path": "Assets/Art/World/Banners/AllianceBannerRed.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        51,
+        104
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Alliance banner",
+      "source": "sheet2 #23",
+      "note": ""
+    },
+    {
+      "id": "AllianceBannerBlue",
+      "path": "Assets/Art/World/Banners/AllianceBannerBlue.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        53,
+        105
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Alliance banner",
+      "source": "sheet2 #24",
+      "note": ""
+    },
+    {
+      "id": "AllianceBannerGreen",
+      "path": "Assets/Art/World/Banners/AllianceBannerGreen.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        48,
+        99
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Alliance banner",
+      "source": "sheet2 #25",
+      "note": ""
+    },
+    {
+      "id": "AllianceBannerWhite",
+      "path": "Assets/Art/World/Banners/AllianceBannerWhite.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        48,
+        103
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Alliance banner",
+      "source": "sheet2 #27",
+      "note": ""
+    },
+    {
+      "id": "WorldBannerBlack",
+      "path": "Assets/Art/World/Banners/WorldBannerBlack.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        46,
+        89
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Map marker banner",
+      "source": "sheet2 #5",
+      "note": ""
+    },
+    {
+      "id": "WorldBannerBlue",
+      "path": "Assets/Art/World/Banners/WorldBannerBlue.png",
+      "category": "World/Banners",
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "size": [
+        47,
+        96
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "Map marker banner",
+      "source": "sheet2 #7",
+      "note": ""
+    },
+    {
+      "id": "FlowerPatch",
+      "path": "Assets/Art/World/Poi/FlowerPatch.png",
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        62,
+        61
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "POIType.FlowerPatch",
+      "source": "sheet2 #59",
+      "note": ""
+    },
+    {
+      "id": "RareFlower",
+      "path": "Assets/Art/World/Poi/RareFlower.png",
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "status": "ok",
+      "confidence": "high",
+      "assignedTo": "POIType.RareFlower",
+      "source": "sheet2 #64",
+      "note": ""
+    },
+    {
+      "id": "AphidFarm",
+      "path": "Assets/Art/World/Poi/AphidFarm.png",
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        67,
+        63
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "POIType.AphidFarm",
+      "source": "sheet2 #79",
+      "note": "Planter crate; closest thing to a farm"
+    },
+    {
+      "id": "HumanStructure",
+      "path": "Assets/Art/World/Poi/HumanStructure.png",
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        65,
+        71
+      ],
+      "status": "ok",
+      "confidence": "low",
+      "assignedTo": "POIType.HumanStructure",
+      "source": "sheet2 #75",
+      "note": "Wooden fence = 'human-made'; weak fit"
+    },
+    {
+      "id": "WaterSource",
+      "path": "Assets/Art/World/Poi/WaterSource.png",
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        150,
+        138
+      ],
+      "status": "ok",
+      "confidence": "medium",
+      "assignedTo": "POIType.WaterSource",
+      "source": "sheet3 decorations",
+      "note": "Rough cut: a lamp-post stub remains at top right"
+    },
+    {
+      "id": "EnemyNest",
+      "path": null,
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": null,
+      "status": "missing",
+      "confidence": "missing",
+      "assignedTo": "POIType.EnemyNest",
+      "source": "-",
+      "note": "No wasp/hornet nest art in any sheet"
+    },
+    {
+      "id": "AncientStatue",
+      "path": "Assets/Art/World/Poi/AncientStatue.png",
+      "category": "World/Poi",
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "size": [
+        72,
+        135
+      ],
+      "status": "extra",
+      "confidence": "n/a",
+      "assignedTo": "future: Ancient Ruins POI (GDD)",
+      "source": "sheet3 decorations",
+      "note": "Rough cut"
+    },
+    {
+      "id": "HiveSkepHut",
+      "path": "Assets/Art/Buildings/Unassigned/HiveSkepHut.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        107,
+        93
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #29",
+      "note": ""
+    },
+    {
+      "id": "DomeLanternHut",
+      "path": "Assets/Art/Buildings/Unassigned/DomeLanternHut.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        73,
+        82
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #30",
+      "note": ""
+    },
+    {
+      "id": "StoneRoundhouse",
+      "path": "Assets/Art/Buildings/Unassigned/StoneRoundhouse.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        112,
+        83
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #31",
+      "note": ""
+    },
+    {
+      "id": "GlowDoorDome",
+      "path": "Assets/Art/Buildings/Unassigned/GlowDoorDome.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        119,
+        127
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #32",
+      "note": ""
+    },
+    {
+      "id": "BlueOrbPedestal",
+      "path": "Assets/Art/Buildings/Unassigned/BlueOrbPedestal.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        65,
+        101
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #33",
+      "note": "candidate: PheromoneRelay icon"
+    },
+    {
+      "id": "GoldDomeTower",
+      "path": "Assets/Art/Buildings/Unassigned/GoldDomeTower.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        106,
+        127
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #34",
+      "note": ""
+    },
+    {
+      "id": "GoldFlaskTower",
+      "path": "Assets/Art/Buildings/Unassigned/GoldFlaskTower.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        82,
+        110
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #35",
+      "note": ""
+    },
+    {
+      "id": "StackedTower",
+      "path": "Assets/Art/Buildings/Unassigned/StackedTower.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        92,
+        122
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #36",
+      "note": ""
+    },
+    {
+      "id": "HoneyPressGoblet",
+      "path": "Assets/Art/Buildings/Unassigned/HoneyPressGoblet.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        82,
+        121
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #37",
+      "note": "candidate: Honey Press (your building list)"
+    },
+    {
+      "id": "MossyHut",
+      "path": "Assets/Art/Buildings/Unassigned/MossyHut.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        120,
+        131
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #38",
+      "note": ""
+    },
+    {
+      "id": "StoneLodge",
+      "path": "Assets/Art/Buildings/Unassigned/StoneLodge.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        116,
+        124
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #39",
+      "note": ""
+    },
+    {
+      "id": "BlueLampFountain",
+      "path": "Assets/Art/Buildings/Unassigned/BlueLampFountain.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        114,
+        129
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #40",
+      "note": ""
+    },
+    {
+      "id": "RedMushroomLamp",
+      "path": "Assets/Art/Buildings/Unassigned/RedMushroomLamp.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        115,
+        118
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #41",
+      "note": ""
+    },
+    {
+      "id": "RedCapColumn",
+      "path": "Assets/Art/Buildings/Unassigned/RedCapColumn.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        50,
+        93
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #42",
+      "note": ""
+    },
+    {
+      "id": "HoneyCauldron",
+      "path": "Assets/Art/Buildings/Unassigned/HoneyCauldron.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        137,
+        115
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #43",
+      "note": "candidate: Honey Press"
+    },
+    {
+      "id": "LanternWatchtower",
+      "path": "Assets/Art/Buildings/Unassigned/LanternWatchtower.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        75,
+        103
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #44",
+      "note": "candidate: Defense Tower (your building list)"
+    },
+    {
+      "id": "PagodaHall",
+      "path": "Assets/Art/Buildings/Unassigned/PagodaHall.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        146,
+        125
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #45",
+      "note": ""
+    },
+    {
+      "id": "GoldOrnatePillar",
+      "path": "Assets/Art/Buildings/Unassigned/GoldOrnatePillar.png",
+      "category": "Buildings/Unassigned",
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "size": [
+        105,
+        152
+      ],
+      "status": "unassigned",
+      "confidence": "n/a",
+      "assignedTo": "no BuildingType yet",
+      "source": "sheet2 #26",
+      "note": ""
+    },
+    {
+      "id": "TreeGreen",
+      "path": "Assets/Art/Props/TreeGreen.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        81,
+        108
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #55",
+      "note": ""
+    },
+    {
+      "id": "TreePink",
+      "path": "Assets/Art/Props/TreePink.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        122,
+        115
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #56",
+      "note": ""
+    },
+    {
+      "id": "TreeAutumn",
+      "path": "Assets/Art/Props/TreeAutumn.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        121,
+        116
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #57",
+      "note": ""
+    },
+    {
+      "id": "TreeSnow",
+      "path": "Assets/Art/Props/TreeSnow.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        91,
+        118
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #58",
+      "note": ""
+    },
+    {
+      "id": "FlowersWhite",
+      "path": "Assets/Art/Props/FlowersWhite.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        67,
+        61
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #60",
+      "note": ""
+    },
+    {
+      "id": "FlowersYellow",
+      "path": "Assets/Art/Props/FlowersYellow.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        61,
+        60
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #61",
+      "note": ""
+    },
+    {
+      "id": "FlowersLavender",
+      "path": "Assets/Art/Props/FlowersLavender.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        51,
+        82
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #62",
+      "note": ""
+    },
+    {
+      "id": "FlowerRed",
+      "path": "Assets/Art/Props/FlowerRed.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        49,
+        56
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #63",
+      "note": ""
+    },
+    {
+      "id": "FlowersPurple",
+      "path": "Assets/Art/Props/FlowersPurple.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        62,
+        61
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #59",
+      "note": ""
+    },
+    {
+      "id": "RocksMossy",
+      "path": "Assets/Art/Props/RocksMossy.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        79,
+        54
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #65",
+      "note": ""
+    },
+    {
+      "id": "RocksPlain",
+      "path": "Assets/Art/Props/RocksPlain.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        65,
+        56
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #66",
+      "note": ""
+    },
+    {
+      "id": "CrystalRubble",
+      "path": "Assets/Art/Props/CrystalRubble.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        52,
+        57
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #67",
+      "note": ""
+    },
+    {
+      "id": "BushRed",
+      "path": "Assets/Art/Props/BushRed.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        59,
+        51
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #68",
+      "note": ""
+    },
+    {
+      "id": "BushPurple",
+      "path": "Assets/Art/Props/BushPurple.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        65,
+        63
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #69",
+      "note": ""
+    },
+    {
+      "id": "BushGreen",
+      "path": "Assets/Art/Props/BushGreen.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        57,
+        48
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #70",
+      "note": ""
+    },
+    {
+      "id": "GoldNuggets",
+      "path": "Assets/Art/Props/GoldNuggets.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        69,
+        61
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #71",
+      "note": ""
+    },
+    {
+      "id": "CrystalBlue",
+      "path": "Assets/Art/Props/CrystalBlue.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        65,
+        66
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #72",
+      "note": ""
+    },
+    {
+      "id": "Boulder",
+      "path": "Assets/Art/Props/Boulder.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        57,
+        50
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #73",
+      "note": ""
+    },
+    {
+      "id": "GoldOrePile",
+      "path": "Assets/Art/Props/GoldOrePile.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        62,
+        69
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #74",
+      "note": ""
+    },
+    {
+      "id": "FenceA",
+      "path": "Assets/Art/Props/FenceA.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        65,
+        71
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #75",
+      "note": ""
+    },
+    {
+      "id": "SupplyCrateRed",
+      "path": "Assets/Art/Props/SupplyCrateRed.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        58,
+        64
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #76",
+      "note": ""
+    },
+    {
+      "id": "BeehiveSkep",
+      "path": "Assets/Art/Props/BeehiveSkep.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        40,
+        62
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #77",
+      "note": ""
+    },
+    {
+      "id": "SignBoard",
+      "path": "Assets/Art/Props/SignBoard.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        81,
+        63
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #78",
+      "note": ""
+    },
+    {
+      "id": "PlanterCrate",
+      "path": "Assets/Art/Props/PlanterCrate.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        67,
+        63
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #79",
+      "note": ""
+    },
+    {
+      "id": "StumpTotem",
+      "path": "Assets/Art/Props/StumpTotem.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        30,
+        66
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #80",
+      "note": ""
+    },
+    {
+      "id": "Logs",
+      "path": "Assets/Art/Props/Logs.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        90,
+        75
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #81",
+      "note": ""
+    },
+    {
+      "id": "WoodPost",
+      "path": "Assets/Art/Props/WoodPost.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        65,
+        66
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #82",
+      "note": ""
+    },
+    {
+      "id": "FenceB",
+      "path": "Assets/Art/Props/FenceB.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        67,
+        66
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #83",
+      "note": ""
+    },
+    {
+      "id": "BarrelLantern",
+      "path": "Assets/Art/Props/BarrelLantern.png",
+      "category": "Props",
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "size": [
+        26,
+        49
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "decor",
+      "source": "sheet2 #84",
+      "note": ""
+    },
+    {
+      "id": "StarGold",
+      "path": "Assets/Art/Fx/StarGold.png",
+      "category": "Fx",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        45,
+        56
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "fx / ambient",
+      "source": "sheet2 #85",
+      "note": ""
+    },
+    {
+      "id": "BeeSmall",
+      "path": "Assets/Art/Fx/BeeSmall.png",
+      "category": "Fx",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        41,
+        40
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "fx / ambient",
+      "source": "sheet2 #86",
+      "note": ""
+    },
+    {
+      "id": "Butterfly",
+      "path": "Assets/Art/Fx/Butterfly.png",
+      "category": "Fx",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "size": [
+        50,
+        46
+      ],
+      "status": "decor",
+      "confidence": "n/a",
+      "assignedTo": "fx / ambient",
+      "source": "sheet2 #87",
+      "note": ""
+    }
+  ]
+}

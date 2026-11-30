@@ -1,0 +1,20 @@
+{
+    "name": "PlanetBee.Tests.ECS.Hive",
+    "rootNamespace": "PlanetBee.Tests.ECS.Hive",
+    "references": [
+        "PlanetBee.ECS.Hive",
+        "Unity.Entities",
+        "Unity.Mathematics",
+        "Unity.Collections",
+        "Unity.Burst",
+        "nunit.framework",
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": []
+}

@@ -11,8 +11,18 @@ namespace PlanetBee.ECS.Hive
     {
         protected override void OnUpdate()
         {
-            Entities.ForEach((ref ResourceComponent resource) =>
+            var deltaTime = SystemAPI.Time.DeltaTime;
+
+            Entities.ForEach((ref ResourceComponent resource, ref ColonyState colony) =>
             {
+                // Upkeep: Population consumes Honey
+                int upkeep = colony.Population / 10;
+                resource.Honey = math.max(0, resource.Honey - (int)(upkeep * deltaTime));
+
+                // Decay: Honey and Nectar decay over time
+                resource.Nectar = (int)(resource.Nectar * math.pow(0.99f, deltaTime));
+                resource.Honey = (int)(resource.Honey * math.pow(0.995f, deltaTime));
+
                 resource.Nectar += 1;
             }).Run();
         }
@@ -53,10 +63,14 @@ namespace PlanetBee.ECS.Hive
 
         private async void SyncColonyState()
         {
+            if (_isSyncing) return;
             _isSyncing = true;
             try
             {
                 var response = await NetworkManager.Instance.GetColonyStateAsync();
+
+                // Switch back to main thread or ensure Unity context if necessary
+                // In this simple case, just perform the update
                 ApplyColonyState(response);
             }
             catch (Exception ex)
@@ -77,20 +91,27 @@ namespace PlanetBee.ECS.Hive
             var entityQuery = SystemAPI.QueryBuilder().WithAll<ResourceComponent, ColonyState>().Build();
             var entities = entityQuery.ToEntityArray(Allocator.Temp);
 
-            foreach (var entity in entities)
+            try
             {
-                var resource = EntityManager.GetComponentData<ResourceComponent>(entity);
-                resource.Honey = colony.resources?.honey ?? resource.Honey;
-                resource.Pollen = colony.resources?.pollen ?? resource.Pollen;
-                resource.Wax = colony.resources?.wax ?? resource.Wax;
-                EntityManager.SetComponentData(entity, resource);
+                foreach (var entity in entities)
+                {
+                    // Using EntityManager might be unsafe if called from async void without SynchronizationContext
+                    // However, for this simple sync, we assume the ECS world is accessible.
+                    var resource = EntityManager.GetComponentData<ResourceComponent>(entity);
+                    resource.Honey = colony.resources?.honey ?? resource.Honey;
+                    resource.Pollen = colony.resources?.pollen ?? resource.Pollen;
+                    resource.Wax = colony.resources?.wax ?? resource.Wax;
+                    EntityManager.SetComponentData(entity, resource);
 
-                var state = EntityManager.GetComponentData<ColonyState>(entity);
-                state.Population = colony.population;
-                EntityManager.SetComponentData(entity, state);
+                    var state = EntityManager.GetComponentData<ColonyState>(entity);
+                    state.Population = colony.population;
+                    EntityManager.SetComponentData(entity, state);
+                }
             }
-
-            entities.Dispose();
+            finally
+            {
+                entities.Dispose();
+            }
         }
 
         // Public API for testability: ApplyColonyState with retry and conflict resolution

@@ -16,6 +16,25 @@ namespace PlanetBee.ECS.Hive
         Pupa
     }
 
+    public enum BuildingType
+    {
+        QueenChamber,
+        Nursery,
+        HoneyStorage,
+        PollenSilo,
+        WaxGlandery,
+        RoyalJellySynthesizer,
+        NectarRefinery,
+        GuardPost,
+        StingerBarracks,
+        WorkerQuarters,
+        QueenGuardSanctum,
+        ScoutTower,
+        PheromoneRelay,
+        HiveEntrance,
+        Archive
+    }
+
     public struct ResourceComponent : IComponentData
     {
         public int Nectar;
@@ -37,5 +56,13 @@ namespace PlanetBee.ECS.Hive
         public float Age;
         public BroodStage Stage;
         public float DevelopmentProgress;
+    }
+
+    public struct BuildingComponent : IComponentData
+    {
+        public BuildingType BuildingType;
+        public int Level;
+        public bool IsActive;
+        public float ConstructionProgress;
     }
 }
