@@ -25,6 +25,9 @@ namespace PlanetBee.Art
 
         public List<Entry> entries = new List<Entry>();
 
+        /// <summary>Loads Assets/Resources/ArtCatalog.asset (created by PlanetBee/Assign Art).</summary>
+        public static ArtCatalog Load() => Resources.Load<ArtCatalog>("ArtCatalog");
+
         // Used when a key has no art yet (e.g. BiomeType.Urban).
         private static readonly Dictionary<string, string> Fallbacks = new Dictionary<string, string>
         {

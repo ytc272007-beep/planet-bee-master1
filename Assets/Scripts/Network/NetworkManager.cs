@@ -15,32 +15,6 @@ namespace PlanetBee.Network
     }
 
     [Serializable]
-    public class ResourceData
-    {
-        public int honey;
-        public int pollen;
-        public int wax;
-    }
-
-    [Serializable]
-    public class BuildingData
-    {
-        public string id;
-        public string type;
-        public int level;
-    }
-
-    [Serializable]
-    public class ColonyData
-    {
-        public string name;
-        public int population;
-        public ResourceData resources;
-        public List<BuildingData> buildings;
-        public string lastUpdated;
-    }
-
-    [Serializable]
     public class ColonyStateResponse
     {
         public string userId;
@@ -78,6 +52,14 @@ namespace PlanetBee.Network
         public string BaseUrl => _baseUrl;
         public string JwtToken => _jwtToken;
         public bool IsAuthenticated => !string.IsNullOrEmpty(_jwtToken);
+
+        /// <summary>Accepts "https://host", "https://host/" or "https://host/api".</summary>
+        public void SetBaseUrl(string url)
+        {
+            url = (url ?? "").Trim().TrimEnd('/');
+            if (url.Length == 0) return;
+            _baseUrl = url.EndsWith("/api") ? url : url + "/api";
+        }
 
         private void Awake()
         {

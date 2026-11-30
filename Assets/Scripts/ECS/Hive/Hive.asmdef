@@ -5,7 +5,8 @@
         "Unity.Entities",
         "Unity.Mathematics",
         "Unity.Collections",
-        "Unity.Burst"
+        "Unity.Burst",
+        "PlanetBee.Network"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -15,7 +15,7 @@ namespace PlanetBee.EditorTools
     public static class ArtAssigner
     {
         private const string ManifestPath = "Assets/Art/art_manifest.json";
-        private const string CatalogPath  = "Assets/Art/ArtCatalog.asset";
+        public const string CatalogPath  = "Assets/Resources/ArtCatalog.asset";
 
         [Serializable] private class Manifest { public int version; public List<Item> entries; }
         [Serializable] private class Item
@@ -30,6 +30,7 @@ namespace PlanetBee.EditorTools
             if (!File.Exists(ManifestPath)) { Debug.LogError("Missing " + ManifestPath); return; }
             var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(ManifestPath));
 
+            Directory.CreateDirectory("Assets/Resources");
             var catalog = AssetDatabase.LoadAssetAtPath<ArtCatalog>(CatalogPath);
             if (catalog == null)
             {

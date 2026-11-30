@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import { authMiddleware, generateToken, validateUser, registerUser, getUserById } from './auth';
 import { startRaid, resolveRaid, getRaidHistory } from './raid';
+import colonyRouter from './colony';
 import coopRouter from './coop';
 import leagueRouter from './league';
 import economyRouter from './economy';
@@ -29,7 +30,7 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
   }
 
   const token = generateToken(user);
-  return res.json({ token, user: { id: user.id, username: user.username } });
+  return res.json({ token, userId: user.id, username: user.username, user: { id: user.id, username: user.username } });
 });
 
 app.post('/api/auth/register', (req: Request, res: Response) => {
@@ -42,42 +43,13 @@ app.post('/api/auth/register', (req: Request, res: Response) => {
   try {
     const user = registerUser(username, password);
     const token = generateToken(user);
-    return res.status(201).json({ token, user: { id: user.id, username: user.username } });
+    return res.status(201).json({ token, userId: user.id, username: user.username, user: { id: user.id, username: user.username } });
   } catch (error) {
     return res.status(409).json({ error: (error as Error).message });
   }
 });
 
-app.get('/api/colony/state', authMiddleware, (req: Request, res: Response) => {
-  const userId = (req as any).user.userId;
-  const user = getUserById(userId);
-
-  if (!user) {
-    return res.status(404).json({ error: 'User not found' });
-  }
-
-  const colonyState = {
-    userId: user.id,
-    username: user.username,
-    colony: {
-      name: `${user.username}'s Colony`,
-      population: 100,
-      resources: {
-        honey: 500,
-        pollen: 300,
-        wax: 100
-      },
-      buildings: [
-        { type: 'queen_chamber', level: 1 },
-        { type: 'nursery', level: 1 },
-        { type: 'honey_storage', level: 1 }
-      ],
-      lastUpdated: new Date().toISOString()
-    }
-  };
-
-  return res.json(colonyState);
-});
+app.use('/api/colony', colonyRouter);
 
 app.get('/api/health', (_req: Request, res: Response) => {
   return res.json({ status: 'ok', timestamp: new Date().toISOString() });

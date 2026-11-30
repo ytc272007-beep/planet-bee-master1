@@ -19,6 +19,24 @@ namespace PlanetBee.EditorTools
         static CIBuildSetup()
         {
             RunAll();
+            // Editor: also (re)build the catalog once the importer is ready.
+            EditorApplication.delayCall += EnsureArt;
+        }
+
+        // Assigns art once; re-run manually via PlanetBee/Assign Art after adding PNGs.
+        static void EnsureArt()
+        {
+            try
+            {
+                var existing = AssetDatabase.LoadAssetAtPath<PlanetBee.Art.ArtCatalog>(ArtAssigner.CatalogPath);
+                if (existing != null && existing.entries.Count > 0) return;
+                if (!File.Exists("Assets/Art/art_manifest.json")) return;
+                ArtAssigner.Assign();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[CIBuildSetup] Art assign failed: " + e);
+            }
         }
 
         public static void RunAll()
@@ -26,6 +44,7 @@ namespace PlanetBee.EditorTools
             try
             {
                 EnsureScene();
+                EnsureArt();
                 EnsureAddressables();
                 EnsureAndroidSettings();
                 AssetDatabase.SaveAssets();
@@ -82,6 +101,9 @@ namespace PlanetBee.EditorTools
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.planetbee.game");
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+            // DEV ONLY: lets the app call http:// servers. Remove once the backend is on https.
+            PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
         }
 
         // Runs again right before the build, before Addressables' own build step.
