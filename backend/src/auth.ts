@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import type { ColonyState } from './types';
 
 const JWT_SECRET = process.env.JWT_SECRET ?? (() => { throw new Error('JWT_SECRET environment variable is required'); })();
 const JWT_EXPIRES_IN = '24h';
@@ -10,6 +11,7 @@ export interface User {
   passwordHash: string;
   shieldExpiry?: string;
   troops?: any;
+  colony?: ColonyState;
 }
 
 export interface TokenPayload {
