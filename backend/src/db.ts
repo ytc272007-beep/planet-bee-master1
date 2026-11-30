@@ -1,3 +1,5 @@
+import type { RaidEvent } from './raid';
+
 export interface Raid {
   id: string;
   attackerId: string;
@@ -10,6 +12,7 @@ export interface Raid {
   defenderCasualties?: number;
   shieldExpiry?: string;
   createdAt: string;
+  narrativeEvent?: RaidEvent;
 }
 
 export const db: {
