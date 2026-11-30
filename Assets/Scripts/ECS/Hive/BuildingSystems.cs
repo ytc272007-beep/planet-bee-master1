@@ -319,67 +319,58 @@ namespace PlanetBee.ECS.Hive
         {
             var deltaTime = SystemAPI.Time.DeltaTime;
 
-            // Process each building for production
-            Entities
-                .WithAll<BuildingComponent, ResourceComponent>()
-                .ForEach((ref BuildingComponent building, ref ResourceComponent resource) =>
+            // Buildings: construction + production
+            foreach (var (buildingRW, resourceRW) in
+                     SystemAPI.Query<RefRW<BuildingComponent>, RefRW<ResourceComponent>>())
+            {
+                ref var building = ref buildingRW.ValueRW;
+
+                if (!building.IsActive || building.ConstructionProgress < 1f)
                 {
-                    if (!building.IsActive || building.ConstructionProgress < 1f)
+                    if (building.ConstructionProgress < 1f)
                     {
-                        if (building.ConstructionProgress < 1f)
-                        {
-                            building.ConstructionProgress += deltaTime / BuildingRegistry.GetData(building.BuildingType, building.Level).BuildTime;
-                            building.ConstructionProgress = math.min(building.ConstructionProgress, 1f);
-                        }
-                        return;
+                        building.ConstructionProgress += deltaTime /
+                            BuildingRegistry.GetData(building.BuildingType, building.Level).BuildTime;
+                        building.ConstructionProgress = math.min(building.ConstructionProgress, 1f);
                     }
+                    continue;
+                }
 
-                    var data = BuildingRegistry.GetData(building.BuildingType, building.Level);
-
-                    if (data.ProducesResource != ResourceType.None && data.ProductionRate > 0)
-                    {
-                        int amount = (int)(data.ProductionRate * deltaTime);
-                        if (amount > 0)
-                        {
-                            AddResource(ref resource, data.ProducesResource, amount);
-                        }
-                    }
-                }).Run();
-
-            // Update colony population cap based on buildings
-            Entities
-                .WithAll<ColonyState, ResourceComponent>()
-                .ForEach((ref ColonyState colony, ref ResourceComponent colonyResource) =>
+                var data = BuildingRegistry.GetData(building.BuildingType, building.Level);
+                if (data.ProducesResource != ResourceType.None && data.ProductionRate > 0)
                 {
-                    int queenChamberLevel = 0;
-                    int nurseryLevel = 0;
+                    int amount = (int)(data.ProductionRate * deltaTime);
+                    if (amount > 0)
+                        AddResource(ref resourceRW.ValueRW, data.ProducesResource, amount);
+                }
+            }
 
-                    // Find Queen Chamber and Nursery levels
-                    Entities
-                        .WithAll<BuildingComponent>()
-                        .ForEach((ref BuildingComponent building) =>
-                        {
-                            if (building.BuildingType == BuildingType.QueenChamber && building.IsActive && building.ConstructionProgress >= 1f)
-                            {
-                                queenChamberLevel = math.max(queenChamberLevel, building.Level);
-                            }
-                            else if (building.BuildingType == BuildingType.Nursery && building.IsActive && building.ConstructionProgress >= 1f)
-                            {
-                                nurseryLevel = math.max(nurseryLevel, building.Level);
-                            }
-                        }).Run();
+            // Find Queen Chamber and Nursery levels (separate loop, not nested)
+            int queenChamberLevel = 0;
+            int nurseryLevel = 0;
+            foreach (var building in SystemAPI.Query<RefRO<BuildingComponent>>())
+            {
+                var b = building.ValueRO;
+                if (!b.IsActive || b.ConstructionProgress < 1f) continue;
 
-                    int maxPopulation = BuildingRegistry.GetMaxPopulation(queenChamberLevel, nurseryLevel);
+                if (b.BuildingType == BuildingType.QueenChamber)
+                    queenChamberLevel = math.max(queenChamberLevel, b.Level);
+                else if (b.BuildingType == BuildingType.Nursery)
+                    nurseryLevel = math.max(nurseryLevel, b.Level);
+            }
 
-                    // Cap population
-                    if (colony.Population > maxPopulation)
-                    {
-                        colony.Population = maxPopulation;
-                    }
-                }).Run();
+            int maxPopulation = BuildingRegistry.GetMaxPopulation(queenChamberLevel, nurseryLevel);
+
+            // Cap population
+            foreach (var colonyRW in SystemAPI.Query<RefRW<ColonyState>>()
+                                              .WithAll<ResourceComponent>())
+            {
+                if (colonyRW.ValueRO.Population > maxPopulation)
+                    colonyRW.ValueRW.Population = maxPopulation;
+            }
         }
 
-        private void AddResource(ref ResourceComponent resource, ResourceType type, int amount)
+        private static void AddResource(ref ResourceComponent resource, ResourceType type, int amount)
         {
             switch (type)
             {
